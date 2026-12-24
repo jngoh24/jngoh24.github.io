@@ -1,3 +1,7 @@
+// Wake the backend as soon as the page opens, so the first question is answered sooner.
+// This doesn't ask the model anything, and any failure is ignored.
+fetch('https://askadam-api.onrender.com/', { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+
 // Function to handle sending a query and displaying the response
 async function sendQuery(query) {
   const responseDiv = document.getElementById('response');
